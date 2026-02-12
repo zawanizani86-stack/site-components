@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Slaid Pembentangan</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:transparent;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px 10px;
+  font-family:Georgia, "Times New Roman", serif;
+}
+
+/* Container */
+.wrap{
+  width:100%;
+  max-width:1000px;
+  text-align:center;
+}
+
+/* Title */
+.title{
+  font-weight:700;
+  font-size:clamp(22px,4vw,34px);
+  letter-spacing:2px;
+  color:#0b3c8c;
+  text-transform:uppercase;
+  margin:12px 0;
+}
+
+/* Line */
+.line{
+  height:5px;
+  width:100%;
+  border-radius:20px;
+  position:relative;
+  overflow:hidden;
+  background:#e0e0e0;
+}
+
+/* Moving gradient */
+.line::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    90deg,
+    transparent 10%,
+    #0b3c8c,
+    #1f6fe0,
+    #f6a23a,
+    #1f6fe0,
+    #0b3c8c,
+    transparent 90%
+  );
+  background-size:200% 100%;
+  animation:shine 5s linear infinite;
+}
+
+/* Moving dot */
+.line::after{
+  content:"";
+  position:absolute;
+  top:50%;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#f6a23a;
+  transform:translateY(-50%);
+  left:8px;
+  animation:dotMove 5s linear infinite;
+}
+
+@keyframes shine{
+  0%{background-position:0% 50%}
+  100%{background-position:200% 50%}
+}
+
+@keyframes dotMove{
+  0%{left:8px}
+  100%{left:calc(100% - 8px)}
+}
+
+/* Mobile spacing */
+@media(max-width:600px){
+  .title{
+    font-size:22px;
+  }
+}
+</style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="line"></div>
+    <h2 class="title">SLAID PEMBENTANGAN</h2>
+    <div class="line"></div>
+  </div>
+</body>
+</html>
